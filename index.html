@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yılmaz Yanımda</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe1eb, #ffc2d8, #fff0f5);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #8f3155;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 35px 22px;
+    border-radius: 30px;
+    max-width: 430px;
+    width: 100%;
+    box-shadow: 0 10px 35px rgba(180,70,110,0.2);
+}
+
+.heart {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: beat 1s infinite;
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #e85d8e;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #d94379;
+}
+
+#surprise {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.counter {
+    margin-top: 30px;
+    padding: 22px 15px;
+    background: linear-gradient(135deg, #ffe6ef, #fff4f8);
+    border-radius: 25px;
+}
+
+.counter h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.time {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.time-box {
+    background: white;
+    padding: 17px 5px;
+    border-radius: 18px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #e85d8e;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.love-message {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.music {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff0f5;
+    border-radius: 20px;
+}
+
+.music p {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+#musicStatus {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* AŞK ÇARKI */
+
+.wheel-menu-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.wheel-section {
+    display: none;
+    margin-top: 30px;
+    padding: 25px 12px;
+    background: linear-gradient(135deg, #fff0f5, #ffe1eb);
+    border-radius: 25px;
+}
+
+.wheel-section h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.wheel-section p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.wheel-container {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto 20px;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    border: 7px solid white;
+    box-shadow: 0 5px 20px rgba(180,70,110,0.25);
+
+    background: conic-gradient(
+        from -30deg,
+        #f6a9c5 0deg 60deg,
+        #ffd1df 60deg 120deg,
+        #e98caf 120deg 180deg,
+        #ffc0d5 180deg 240deg,
+        #f4a1bf 240deg 300deg,
+        #ffdae6 300deg 360deg
+    );
+
+    transition: transform 5s cubic-bezier(0.12, 0.75, 0.15, 1);
+}
+
+.wheel-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    margin-left: -50px;
+    margin-top: -20px;
+    font-size: 10px;
+    line-height: 1.25;
+    font-weight: bold;
+    color: #70223f;
+    text-align: center;
+}
+
+.label-1 {
+    transform: rotate(0deg) translateY(-100px);
+}
+
+.label-2 {
+    transform: rotate(60deg) translateY(-100px) rotate(-60deg);
+}
+
+.label-3 {
+    transform: rotate(120deg) translateY(-100px) rotate(-120deg);
+}
+
+.label-4 {
+    transform: rotate(180deg) translateY(-100px) rotate(-180deg);
+}
+
+.label-5 {
+    transform: rotate(240deg) translateY(-100px) rotate(-240deg);
+}
+
+.label-6 {
+    transform: rotate(300deg) translateY(-100px) rotate(-300deg);
+}
+
+.wheel-center {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: white;
+    border: 5px solid #e85d8e;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #b72f65;
+    z-index: 5;
+}
+
+#spinButton {
+    width: 80%;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 16px;
+    box-shadow: 0 5px 12px rgba(180,70,110,0.2);
+}
+
+#spinButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#wheelResult {
+    margin-top: 20px;
+    padding: 18px 12px;
+    background: white;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.5;
+    display: none;
+    color: #a12e5c;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>naber yavrum</h1>
+
+    <p>
+        Bu küçük uygulamayı senin için hazırlıyorum.
+        Çünkü sen benim için sıradan biri değil,
+        hayatımın en güzel parçasısın.
+    </p>
+
+    <button onclick="surprise()">
+        Bana Tıkla
+    </button>
+
+    <div id="surprise"></div>
+
+    <!-- MÜZİK BÖLÜMÜ -->
+
+    <div class="music">
+
+        <p>Toygar Işıklı - Medcezir</p>
+
+        <audio id="myMusic" src="medcezir.mp3.mp3" loop></audio>
+
+        <button onclick="playMusic()">
+            ▶ Müziği Başlat
+        </button>
+
+        <button onclick="pauseMusic()">
+            ⏸ Müziği Durdur
+        </button>
+
+        <div id="musicStatus"></div>
+
+    </div>
+
+    <!-- SAYAÇ BÖLÜMÜ -->
+
+    <div class="counter">
+
+        <h2>Birlikte Geçen Süremiz</h2>
+
+        <p>Seninle geçen her saniye çok değerli</p>
+
+        <div class="time">
+
+            <div class="time-box">
+                <span id="days">0</span>
+                <small>GÜN</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">0</span>
+                <small>SAAT</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">0</span>
+                <small>DAKİKA</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">0</span>
+                <small>SANİYE</small>
+            </div>
+
+        </div>
+
+        <div class="love-message">
+            İyi ki hayatımdasın
+        </div>
+
+    </div>
+
+    <!-- AŞK ÇARKINI AÇMA BUTONU -->
+
+    <button class="wheel-menu-button" onclick="openWheel()">
+        Aşk Çarkını Aç
+    </button>
+
+    <!-- AŞK ÇARKI -->
+
+    <div class="wheel-section" id="wheelSection">
+
+        <button onclick="closeWheel()">Ana Sayfaya Dön</button>
+
+        <h2>Aşk Çarkı</h2>
+
+        <p>Hadi bakalım, bugün şansımıza ne çıkacak?</p>
+
+        <div class="wheel-container">
+
+            <div class="wheel-pointer"></div>
+
+            <div class="wheel" id="wheel">
+
+                <div class="wheel-label label-1">
+                    Bir dakika boyunca beni güldürmeye çalış.
+                </div>
+
+                <div class="wheel-label label-2">
+                    Birlikte dans edelim.
+                </div>
+
+                <div class="wheel-label label-3">
+                    Beni üç kelimeyle anlat.
+                </div>
+
+                <div class="wheel-label label-4">
+                    Bana küçük bir sürpriz hazırla.
+                </div>
+
+                <div class="wheel-label label-5">
+                    Beni öp.
+                </div>
+
+                <div class="wheel-label label-6">
+                    Bana sarıl.
+                </div>
+
+                <div class="wheel-center"></div>
+
+            </div>
+
+        </div>
+
+        <button id="spinButton" onclick="spinWheel()">
+            ÇARKI ÇEVİR
+        </button>
+
+        <div id="wheelResult"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+// SÜRPRİZ BUTONU
+
+function surprise() {
+    document.getElementById("surprise").innerHTML =
+        "Seni çok seviyorum";
+}
+
+// MÜZİK BAŞLAT
+
+function playMusic() {
+    const music = document.getElementById("myMusic");
+
+    music.play()
+        .then(() => {
+            document.getElementById("musicStatus").innerText =
+                "Müzik çalıyor";
+        })
+        .catch(() => {
+            document.getElementById("musicStatus").innerText =
+                "Müzik dosyası açılamadı. Dosya adını kontrol et.";
+        });
+}
+
+// MÜZİK DURDUR
+
+function pauseMusic() {
+    const music = document.getElementById("myMusic");
+
+    music.pause();
+
+    document.getElementById("musicStatus").innerText =
+        "Müzik durduruldu";
+}
+
+// İLİŞKİ BAŞLANGIÇ TARİHİ
+
+const startDate = new Date(2026, 7, 10, 0, 0, 0);
+
+function updateCounter() {
+
+    const difference = new Date() - startDate;
+
+    if (difference < 0) return;
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    document.getElementById("days").innerText =
+        Math.floor(totalSeconds / 86400);
+
+    document.getElementById("hours").innerText =
+        Math.floor((totalSeconds % 86400) / 3600);
+
+    document.getElementById("minutes").innerText =
+        Math.floor((totalSeconds % 3600) / 60);
+
+    document.getElementById("seconds").innerText =
+        totalSeconds % 60;
+}
+
+updateCounter();
+
+setInterval(updateCounter, 1000);
+
+// AŞK ÇARKI EKRANINI AÇ / KAPAT
+
+function openWheel() {
+    const section = document.getElementById("wheelSection");
+    section.style.display = "block";
+    section.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function closeWheel() {
+    document.getElementById("wheelSection").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// AŞK ÇARKI
+
+const wheelTasks = [
+    "Bir dakika boyunca beni güldürmeye çalış.",
+    "Birlikte dans edelim.",
+    "Beni üç kelimeyle anlat.",
+    "Bana küçük bir sürpriz hazırla.",
+    "Beni öp.",
+    "Bana sarıl."
+];
+
+let currentRotation = 0;
+let isSpinning = false;
+
+function spinWheel() {
+
+    if (isSpinning) return;
+
+    isSpinning = true;
+
+    const wheel = document.getElementById("wheel");
+    const button = document.getElementById("spinButton");
+    const result = document.getElementById("wheelResult");
+
+    button.disabled = true;
+    button.innerText = "ÇARK DÖNÜYOR...";
+    result.style.display = "none";
+
+    // Rastgele görev seç
+
+    const selectedIndex = Math.floor(
+        Math.random() * wheelTasks.length
+    );
+
+    // Seçilen görevi okun gösterdiği yere getir
+
+    const desiredAngle = (360 - selectedIndex * 60) % 360;
+
+    const currentNormalized =
+        ((currentRotation % 360) + 360) % 360;
+
+    const extraRotation =
+        (desiredAngle - currentNormalized + 360) % 360;
+
+    // En az 5 tam tur dön
+
+    currentRotation += 1800 + extraRotation;
+
+    wheel.addEventListener("transitionend", function() {
+
+        result.innerText = wheelTasks[selectedIndex];
+
+        result.style.display = "block";
+
+        button.disabled = false;
+        button.innerText = "TEKRAR ÇEVİR";
+
+        isSpinning = false;
+
+    }, { once: true });
+
+    wheel.style.transform =
+        "rotate(" + currentRotation + "deg)";
+}
+
+</script>
+
+</body>
+</html>
